@@ -28,6 +28,7 @@ This repository is a public web page that searches, filters and browses the GitH
 | `agent/topics.json` | The topic list, in checklist order: the first topic that fits wins |
 | `scripts/stars.mjs` | The only tool. It needs Node 20 or later and no packages |
 | `PRODUCT.md` | Product decisions, for design work |
+| `.claude/settings.json` | Sets Haiku to `xhigh` effort. The cloud task reads it |
 
 There is no build step and there are no dependencies. Keep it that way unless the owner asks.
 
