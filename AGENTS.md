@@ -54,12 +54,11 @@ The work has two parts, because a Claude cloud session cannot read the star list
 
 1. Run `git checkout main` and `git pull`.
 2. Run `prompt` and read all of it.
-3. Run `next 5`. For each repository, do one or two web searches for the common words of its field, then write its note by the rules from step 2.
+3. Run `next 5`. For each repository, do one or two web searches for the common words of its field, then write its note by the rules from step 2. If `readme_start` is null for every repository, the README download is blocked: stop and report it.
 4. Put the notes in a JSON file outside the repository, in this form, and run `save` on it. Correct the refused notes and save them again.
    ```json
    [{ "id": 123, "topic": "…", "suggested_topic": null, "summary": "…", "tags": ["…"], "keywords": ["…"], "similar_tools": ["…"], "confidence": "high" }]
    ```
-If `readme_start` is null for every repository, the README download is blocked: stop and report it.
 5. Repeat steps 3 and 4 until no repository is left, or until you have written 20 notes in this run.
 6. Run `status`. It must report no problem.
 7. Commit only `docs/data/notes.json` to `main` with the message `Add notes`, and push.
