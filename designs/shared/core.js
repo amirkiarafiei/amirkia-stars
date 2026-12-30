@@ -14,7 +14,7 @@
   };
   const all = D.items.map(s => ({
     ...s, topic: s.topic[topicSet], description: s.description || '',
-    starsText: nf(s.stars), forksText: nf(s.forks), updatedText: ago(s.updated_at),
+    starsText: nf(s.stars), forksText: nf(s.forks), updatedText: ago(s.updated_at), starredText: ago(s.starred_at),
     langColor: D.languages[s.language] || 'currentColor', note: s.note || null,
   }));
   const byId = new Map(all.map(s => [s.id, s]));
@@ -37,7 +37,7 @@
   });
   mini.addAll(all);
 
-  const DEFAULTS = { q: '', topic: '', lang: '', tag: '', updated: '', archived: 'show', sort: 'starred', view: 'list' };
+  const DEFAULTS = { q: '', topic: '', lang: '', tag: '', updated: '', archived: 'show', sort: 'starred', dir: '', view: 'list' }; // dir: '' natural order, 'asc' reversed, 'desc' natural and chosen by hand
   const SORTS = [['starred', 'Recently starred'], ['match', 'Best match'], ['stars', 'Most stars'], ['updated', 'Recently updated'], ['forks', 'Most forks'], ['name', 'Name']];
   const UPDATED = [['', 'Any time'], ['30', 'Last 30 days'], ['180', 'Last 6 months'], ['365', 'Last year']];
   let state = { ...DEFAULTS };
@@ -46,7 +46,7 @@
   const cmp = {
     starred: (a, b) => b.starred_at.localeCompare(a.starred_at), stars: (a, b) => b.stars - a.stars,
     updated: (a, b) => b.updated_at.localeCompare(a.updated_at), forks: (a, b) => b.forks - a.forks,
-    name: (a, b) => a.name.localeCompare(b.name),
+    name: (a, b) => a.name.localeCompare(b.name), lang: (a, b) => a.language.localeCompare(b.language),
   };
   const pass = (s, st, skip) =>
     (skip === 'topic' || !st.topic || s.topic === st.topic) && (skip === 'lang' || !st.lang || s.language === st.lang) &&
@@ -65,8 +65,11 @@
       hits = new Map(r.map(h => [h.id, h])); base = r.map(h => byId.get(h.id));
     }
     const items = base.filter(s => pass(s, state));
-    const sort = q && state.sort === 'starred' ? 'match' : state.sort; // while searching, relevance is the default order
-    if (cmp[sort]) items.sort(cmp[sort]);
+    // While searching, relevance is the default order; without a query there is nothing to match.
+    const sort = q ? (state.sort === 'starred' && !state.dir ? 'match' : state.sort) : state.sort === 'match' ? 'starred' : state.sort;
+    const flip = state.dir === 'asc' ? -1 : 1;
+    if (sort === 'lang') items.sort((a, b) => !a.language - !b.language || (a.language ? flip * cmp.lang(a, b) : 0)); // no language: always last
+    else if (cmp[sort]) items.sort((a, b) => flip * cmp[sort](a, b));
     const tc = tally(base.filter(s => pass(s, state, 'topic')), 'topic'), lc = tally(base.filter(s => pass(s, state, 'lang')), 'language');
     return {
       items, total: all.length, sort, loose, ms: performance.now() - t0,
@@ -100,13 +103,14 @@
     },
     /** Set a filter, or clear it if it already has this value. */
     toggle(key, value) { this.set({ [key]: state[key] === value ? DEFAULTS[key] : value }); },
-    clear() { this.set({ ...DEFAULTS, view: state.view, sort: state.sort }); },
+    clear() { this.set({ ...DEFAULTS, view: state.view, sort: state.sort, dir: state.dir }); },
     get activeFilters() { return ['topic', 'lang', 'tag', 'updated', 'archived'].filter(k => state[k] !== DEFAULTS[k]).map(k => ({ key: k, value: state[k] })); },
     /** Subscribe; the callback also runs once immediately with changedKeys = null. */
     subscribe(f) { subs.add(f); f(result, state, null); return () => subs.delete(f); },
     /** Escaped HTML with the query words wrapped in <mark>. */
     highlight(text) {
-      const terms = split(state.q).filter(t => t.length > 1).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); const t = String(text ?? '');
+      const terms = split(state.q).filter(t => t.length > 1).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).map(t => t.length > 3 ? t : `(?<![a-z0-9])${t}|${t}(?![a-z0-9])`); // short words only at the edge of a word: "ui" in "opentui", not in "build"
+      const t = String(text ?? '');
       if (!terms.length) return esc(t); const re = new RegExp('(' + terms.join('|') + ')', 'ig');
       return t.split(re).map((x, i) => i % 2 ? '<mark>' + esc(x) + '</mark>' : esc(x)).join('');
     },
