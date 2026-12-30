@@ -46,18 +46,23 @@ python3 -m http.server -d docs 8000  # see the page at http://localhost:8000 (it
 
 ## Daily update
 
-A Claude cloud scheduled task does this once a day with Haiku at `xhigh` effort.
+The work has two parts, because a Claude cloud session cannot read the star list: its GitHub access is limited to this repository.
 
-1. Run `sync`. If it fails, stop and report the error. Never work around it with a login.
+**Part A, the star list.** Run `sync`, then commit and push `docs/data`. It needs no AI and no login. Run it anywhere except in a Claude cloud session. If it fails, stop and report the error. Never work around it with a login.
+
+**Part B, the notes.** A Claude cloud scheduled task does this once a day with Haiku at `xhigh` effort. Do not run `sync` in this part.
+
+1. Run `git checkout main` and `git pull`.
 2. Run `prompt` and read all of it.
 3. Run `next 5`. For each repository, do one or two web searches for the common words of its field, then write its note by the rules from step 2.
 4. Put the notes in a JSON file outside the repository, in this form, and run `save` on it. Correct the refused notes and save them again.
    ```json
    [{ "id": 123, "topic": "…", "suggested_topic": null, "summary": "…", "tags": ["…"], "keywords": ["…"], "similar_tools": ["…"], "confidence": "high" }]
    ```
+If `readme_start` is null for every repository, the README download is blocked: stop and report it.
 5. Repeat steps 3 and 4 until no repository is left, or until you have written 20 notes in this run.
 6. Run `status`. It must report no problem.
-7. Commit only `docs/data/stars.json` and `docs/data/notes.json` to `main` with the message `Update stars`, and push.
+7. Commit only `docs/data/notes.json` to `main` with the message `Add notes`, and push.
 
 ## Writing style
 
