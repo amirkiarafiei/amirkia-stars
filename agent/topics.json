@@ -1,0 +1,28 @@
+{
+  "detailed": [
+    {"name": "Learning and awesome lists", "in": "The repo is something to read: courses, books, tutorials, papers, study guides, awesome lists.", "out": "Tools and libraries that you run, even when their documentation is good."},
+    {"name": "Security", "in": "The main purpose is security: pentesting, auditing, reverse engineering, OSINT, privacy, encryption, guardrails.", "out": "Infrastructure tools where security is only one feature."},
+    {"name": "MCP servers and tools", "in": "MCP servers, clients, gateways and SDKs.", "out": "Agents or apps that only support MCP."},
+    {"name": "Skills, plugins and prompts", "in": "Things you add to an existing coding agent: skills, plugins, hooks, rules, prompts, status lines.", "out": "Agents that run on their own."},
+    {"name": "Coding agents and assistants", "in": "Agents that write, review or explain code, and tools built to run or manage them.", "out": "General libraries for building agents."},
+    {"name": "Agent frameworks", "in": "Libraries and platforms for building or running agents, and general agents that are not for coding, such as browser or computer-use agents.", "out": "Coding agents."},
+    {"name": "RAG, memory and search", "in": "Retrieval, vector search, agent memory, knowledge graphs, document parsing and web scraping for AI.", "out": "General databases."},
+    {"name": "Models, training and inference", "in": "Model weights, training, fine-tuning, quantization, inference engines, model gateways, model evaluation.", "out": "Apps that only call a model API."},
+    {"name": "ML, NLP and data", "in": "Machine learning, NLP, computer vision, data analysis and scientific tools that are not about large language models.", "out": "Large language model tools."},
+    {"name": "DevOps and self-hosting", "in": "Deployment, containers, cloud, monitoring, CI, networking, self-hosted services.", "out": "Databases and API frameworks."},
+    {"name": "Backend and databases", "in": "Databases, queues, API frameworks, server libraries, authentication.", "out": "Vector stores made for AI retrieval."},
+    {"name": "Web and UI", "in": "Frontend frameworks, component libraries, design, icons, animation, charts, browser graphics.", "out": "Finished apps that only have a web interface."},
+    {"name": "CLI, terminal and desktop", "in": "Terminals, shells, command-line tools, editors, desktop and end-user apps, build tools and languages.", "out": "AI agents that run in a terminal."},
+    {"name": "Others", "in": "Nothing above fits, or there is not enough information to decide.", "out": "Anything that clearly fits a topic above."}
+  ],
+  "compact": [
+    {"name": "Learning and awesome lists", "in": "The repo is something to read: courses, books, tutorials, papers, study guides, awesome lists.", "out": "Tools and libraries that you run."},
+    {"name": "Skills, prompts and MCP", "in": "Things you add to an existing agent: skills, plugins, hooks, rules, prompts, MCP servers and MCP tools.", "out": "Agents that run on their own. Security skills go to Backend, DevOps and security."},
+    {"name": "Agents and coding assistants", "in": "Coding agents, general agents, multi-agent systems, agent frameworks, tools that run or manage agents.", "out": "Skills, prompts and single MCP servers."},
+    {"name": "Models, RAG and ML", "in": "Models, training, inference, evaluation, retrieval, vector search, memory, machine learning, NLP, data science.", "out": "Apps that only call a model API."},
+    {"name": "Backend, DevOps and security", "in": "Databases, queues, API frameworks, deployment, containers, cloud, monitoring, networking, self-hosting, security.", "out": "Vector stores and memory made for AI."},
+    {"name": "Web and UI", "in": "Frontend frameworks, component libraries, design, icons, animation, charts, browser graphics.", "out": "Finished apps that only have a web interface."},
+    {"name": "Developer tools and desktop apps", "in": "Terminals, shells, command-line tools, editors, build tools, languages, desktop and end-user apps.", "out": "AI agents that run in a terminal."},
+    {"name": "Others", "in": "Nothing above fits, or there is not enough information to decide.", "out": "Anything that clearly fits a topic above."}
+  ]
+}

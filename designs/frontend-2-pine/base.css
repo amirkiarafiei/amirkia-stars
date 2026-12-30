@@ -1,0 +1,43 @@
+/* Base: resets and mechanics */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-y:scroll}
+body,h1,h2,h3,p,ul,q{margin:0;padding:0}
+h1,h2,h3,h4{font:inherit;margin:0}
+ul{list-style:none}
+q{quotes:"“" "”"}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+img,svg{display:block;flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-item]{position:relative}
+.stat,.lang,.arch,.facts span,.facts a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.stat{position:relative}
+.upd{white-space:nowrap}
+.stat b{font-weight:inherit}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.i-star{overflow:visible}
+.desc,.sum{overflow-wrap:anywhere;text-wrap:pretty}
+.repo{text-decoration:none;overflow-wrap:anywhere}
+.repo:hover .nm{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.08em}
+/* Expanding area: the row really has no height while closed */
+.note{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-open,220ms) cubic-bezier(.2,.8,.2,1),visibility 0s var(--t-open,220ms)}
+.note-clip{min-height:0;overflow:hidden}
+.is-open>.note,.is-open>*>.note{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.exp .i{transition:transform 200ms cubic-bezier(.2,.8,.2,1)}
+.is-open .exp .i{transform:rotate(180deg)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 16px}
+.masonry{display:flex;align-items:flex-start}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.end{display:block;height:1px}
+/* Menus */
+.menu{position:fixed;inset:auto;margin:0;border:0;overflow:auto;overscroll-behavior:contain;min-width:210px;padding:6px;opacity:0;transform:translateY(-4px) scale(.98);transition:opacity 130ms,transform 130ms,overlay 130ms allow-discrete,display 130ms allow-discrete}
+.menu:popover-open{opacity:1;transform:none}
+@starting-style{.menu:popover-open{opacity:0;transform:translateY(-4px) scale(.98)}}
+.menu button{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;white-space:nowrap}
+.menu button span{flex:1}
+.menu button .i-check{visibility:hidden}
+.menu button[aria-checked=true] .i-check{visibility:visible}
+@media (pointer:coarse){.menu button{padding-block:11px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}}

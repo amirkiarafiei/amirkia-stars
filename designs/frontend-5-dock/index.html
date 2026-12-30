@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Amirkia Stars</title>
+<meta name="theme-color" content="#F1E4E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-3%2022%2022%22%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%225%22%20fill%3D%22%23F1E4E8%22/%3E%3Cpath%20fill%3D%22%23A8124B%22%20d%3D%22M8%20.25a.75.75%200%200%201%20.673.418l1.882%203.815%204.21.612a.75.75%200%200%201%20.416%201.279l-3.046%202.97.719%204.192a.751.751%200%200%201-1.088.791L8%2012.347l-3.766%201.98a.75.75%200%200%201-1.088-.79l.72-4.194L.818%206.374a.75.75%200%200%201%20.416-1.28l4.21-.611L7.327.668A.75.75%200%200%201%208%20.25Z%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND@400..800,100&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("stars-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="top"><h1>Amirkia Stars</h1><p id="count" role="status"></p><button class="theme" id="theme"></button></header>
+  <div id="list"></div>
+</main>
+<div class="dock" id="dock" role="search">
+  <div class="tray" id="tray"><div class="panels">
+    <div class="panel keys-4" id="p-topic" role="group" aria-label="Topic" hidden></div>
+    <div class="panel wrap" id="p-lang" role="group" aria-label="Language" hidden></div>
+    <div class="panel wrap" id="p-updated" role="group" aria-label="Last updated" hidden></div>
+    <div class="panel wrap" id="p-sort" role="group" aria-label="Sort" hidden></div>
+  </div></div>
+  <ul class="tokens" id="tokens" aria-label="Active filters"></ul>
+  <div class="dockrow">
+    <label class="find"><span id="glass"></span><input data-search type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Search by what it does" aria-label="Search repositories"></label>
+    <div class="btns">
+      <button class="key" data-tray="topic" aria-expanded="false" aria-controls="p-topic">Topic</button>
+      <button class="key" data-tray="lang" aria-expanded="false" aria-controls="p-lang">Language</button>
+      <button class="key" data-tray="updated" aria-expanded="false" aria-controls="p-updated">Updated</button>
+      <button class="key" data-tray="sort" aria-expanded="false" aria-controls="p-sort">Sort</button>
+      <div class="views" role="group" aria-label="View"><i class="thumb" aria-hidden="true"></i><button data-view="list"></button><button data-view="cards"></button></div>
+    </div>
+  </div>
+</div>
+<script src="../shared/data.js"></script><script src="../shared/minisearch.js"></script><script src="../shared/core.js"></script>
+<script src="kit.js"></script><script src="app.js"></script>
+</body>
+</html>

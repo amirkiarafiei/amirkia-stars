@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amirkia Stars</title>
+<meta name="theme-color" content="#17302A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-3%2022%2022%22%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%225%22%20fill%3D%22%2317302A%22/%3E%3Cpath%20fill%3D%22%23FFCF4A%22%20d%3D%22M8%20.25a.75.75%200%200%201%20.673.418l1.882%203.815%204.21.612a.75.75%200%200%201%20.416%201.279l-3.046%202.97.719%204.192a.751.751%200%200%201-1.088.791L8%2012.347l-3.766%201.98a.75.75%200%200%201-1.088-.79l.72-4.194L.818%206.374a.75.75%200%200%201%20.416-1.28l4.21-.611L7.327.668A.75.75%200%200%201%208%20.25Z%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@300..800&family=Reddit+Sans+Condensed:wght@300..800&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Filters">
+    <div class="brand"><h1>Amirkia Stars</h1><button id="reset" class="quiet" data-clear>Clear filters</button><button class="shut" id="shut" aria-label="Close filters"></button></div>
+    <div class="scroll">
+      <section><h2>Topic</h2><div class="facet" id="topics"></div></section>
+      <section><h2>Language</h2><div class="facet" id="langs"></div><button class="quiet more" id="morelang">All languages</button></section>
+      <section><h2>Last updated</h2><div class="seg" id="upd"></div></section>
+      <section><button class="switch" id="arch" role="switch"><span>Hide archived</span><i></i></button></section>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <header class="top">
+      <button class="filt" id="filt" aria-controls="side"></button>
+      <label class="find"><span id="glass"></span><input data-search type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Search by what it does, or by name" aria-label="Search repositories"><kbd>/</kbd></label>
+      <button class="pick" id="sort"></button>
+      <div class="views" role="group" aria-label="View"><button data-view="list"></button><button data-view="cards"></button></div>
+    </header>
+    <div class="state" id="state"><div class="sum-line"><p id="count" role="status"></p><ul id="tokens" aria-label="Active filters"></ul></div><div class="heads"><span>Language</span><button data-sort="stars">Stars</button><button data-sort="forks">Forks</button><button data-sort="updated">Updated</button></div></div>
+    <div class="stage"><div class="cursor" id="cursor" aria-hidden="true"></div><div id="list"></div></div>
+    <footer class="keys" aria-hidden="true"><span><kbd>J</kbd><kbd>K</kbd> Move</span><span><kbd>Enter</kbd> Open details</span><span><kbd>O</kbd> Go to GitHub</span><span><kbd>/</kbd> Search</span><span><kbd>V</kbd> Change view</span></footer>
+  </main>
+</div>
+<script src="../shared/data.js"></script><script src="../shared/minisearch.js"></script><script src="../shared/core.js"></script>
+<script src="kit.js"></script><script src="app.js"></script>
+</body>
+</html>

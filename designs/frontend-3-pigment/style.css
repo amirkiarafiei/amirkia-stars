@@ -1,0 +1,115 @@
+/* Colour is the topic. Every hue sits at the same lightness, so none of them shouts. */
+:root{--ink:#33202a;--soft:#6a5560;--ground:#f6f1f3;--gold:#efaa00;--gold-edge:#7a4e00}
+[data-hue]{--t:oklch(.935 .043 var(--h));--m:oklch(.85 .092 var(--h));--d:oklch(.4 .095 var(--h));--g:oklch(.89 .066 var(--h))}
+[data-hue=none]{--t:#ebe4e6;--m:#d6cacf;--d:#54424b;--g:#dfd5d9}
+body{background:var(--ground);color:var(--ink);font:400 15px/1.45 "Hanken Grotesk",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+mark{background:var(--m,#ffd9a8);color:inherit;border-radius:3px}
+.i-star{color:var(--gold);stroke:var(--gold-edge);stroke-width:.9}
+.flood{position:fixed;inset:0;z-index:-1;clip-path:circle(0 at 50% 0)}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:68px;padding:0 32px;transition:background 120ms}
+.top.stuck{background:var(--now,var(--ground))}
+h1{font:700 21px/1 Gabarito;white-space:nowrap}
+.find{flex:1;min-width:0;display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;border-radius:14px;background:#fff;cursor:text}
+.find:focus-within{outline:3px solid var(--ink);outline-offset:0}
+.find input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font-size:18px;font-weight:500}
+.find input::placeholder{color:var(--soft);opacity:1;font-weight:400}
+.tools,.views{display:flex;gap:4px}
+.pick{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;font-weight:550;white-space:nowrap}
+.pick:hover,.views button:not([aria-pressed=true]):hover,.plain:hover{background:#33202a17}
+.pick.on{background:var(--ink);color:#fff}
+.pick .i-chevron{opacity:.7}
+.views button{display:grid;place-items:center;width:42px;height:40px;border-radius:10px}
+.views [aria-pressed=true]{background:var(--ink);color:#fff}
+main{padding:0 32px 60px}
+
+/* Tabs fill their rows edge to edge, like a paint chart you can press */
+.tabs{display:grid;gap:4px}.tabrow{display:flex;gap:4px}
+.tab{flex:1 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:37px;padding:0 13px;border-radius:9px;background:var(--m);font-weight:600;font-size:14.5px;white-space:nowrap;transition:background 120ms}
+.tab small{min-width:24px;text-align:right;font-size:14px;font-weight:450}
+.tab:hover{background:oklch(.79 .105 var(--h))}.tab[data-hue=none]:hover{background:#c6b7be}
+.tab.zero{background:var(--t)}
+.tab[aria-pressed=true],.tab[aria-pressed=true]:hover{background:var(--ink);color:#fff}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:52px}
+#count{font-weight:600}
+#sort{margin-left:auto;margin-right:-10px}
+.plain{height:32px;padding:0 10px;border-radius:8px;text-decoration:underline;text-underline-offset:.2em}.plain[hidden]{display:none}
+.token{display:flex;align-items:center;gap:7px;height:30px;padding:0 8px 0 11px;border-radius:8px;background:var(--ink);color:#fff;font-weight:550}.token:hover{background:#573a49}
+.menu{background:#fff;border-radius:14px;box-shadow:0 0 0 1px #33202a1f,0 18px 40px -8px #33202a59}
+.menu button{border-radius:9px}.menu button:hover,.menu button:focus-visible{background:#efe6ea;outline:0}.menu small{color:var(--soft)}
+
+.repo{font-weight:650}.own{font-weight:450}.sl{margin:0 .18em}
+.av{border-radius:8px;background:#fff}
+.none{color:var(--soft)}
+.why{color:var(--d);font-size:14px}
+.topic{color:var(--d);font-weight:600;font-size:14px}
+.arch{font-weight:600}
+.exp{display:grid;place-items:center;width:34px;height:34px;border-radius:9px}.exp:hover{background:#33202a1a}
+.exp:focus-visible{outline:0}
+.item{scroll-margin:80px 0 20px;cursor:pointer}
+.item:has(.exp:focus-visible){outline:3px solid var(--ink);outline-offset:-1px}
+.stat-star{font-weight:700;font-size:16px}
+
+/* Cards: what it does is the headline, because that is what you remember */
+.cards{gap:12px}.cards .col{gap:12px}
+.cards .item{background:var(--t);border-radius:16px;padding:14px 16px 15px;transition:background 140ms}
+.flooded .cards .item{background:oklch(.965 .022 var(--h))}.flooded .cards [data-hue=none]{background:#f5f0f2}
+.cards .item:hover{background:oklch(.905 .06 var(--h))}.cards [data-hue=none]:hover{background:#e2d8dc}
+.cards .item.is-open{background:var(--m)}
+.cards .t{display:grid;grid-template-columns:26px minmax(0,1fr) 34px;gap:9px;align-items:center;margin-right:-8px}
+.cards .av{border-radius:7px}
+.cards .repo{font-size:14.5px;line-height:1.25;display:block}
+.cards .desc{font:500 20px/1.24 Gabarito;margin:9px 0 13px;letter-spacing:-.003em}
+.cards .desc.s{font-size:25px;line-height:1.14}
+.cards .desc.l{font:450 16px/1.4 "Hanken Grotesk"}
+.cards .desc.none{font-size:17px;color:var(--d)}
+.cards .why{margin:-6px 0 11px}
+.cards .meta{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:center;font-size:14px}
+.cards .topic{display:block;margin-bottom:5px}
+.cards .note-in{padding-top:14px}
+.flooded .cards .topic{display:none}
+.note-in{cursor:auto}
+.ours{background:#ffffffb8;border-radius:11px;padding:12px 13px 13px}
+.theirs{padding:12px 13px 2px}
+.note h3{font-size:14px;font-weight:700;margin-bottom:4px}
+.sum{margin-bottom:12px;line-height:1.5}.sum:last-child{margin:0}
+.tag{padding:3px 10px;border-radius:7px;background:var(--d);color:#fff;font-size:14px;font-weight:500}
+.tag mark{background:none;box-shadow:none;text-decoration:underline}
+.gh .tag{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #33202a80}
+.tag:hover,.tag[aria-pressed=true]{background:var(--ink);color:#fff}
+.gh{margin-bottom:12px}.theirs>.none{margin-bottom:8px;color:var(--ink)}
+.facts{font-size:14px}
+
+/* List: a swatch at the start of each row, which pours across when the row opens */
+.list{display:grid;gap:4px}
+.list .item{border-radius:12px;background:#ffffffc7;isolation:isolate}
+.list .item::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--m);clip-path:inset(0 calc(100% - 56px) 0 0);transition:clip-path 240ms cubic-bezier(.2,.8,.2,1)}
+.list .item.is-open::before{clip-path:inset(0 0 0 0)}
+.list .item:hover{background:#fff}
+.list .head{display:grid;grid-template-columns:56px minmax(0,1fr) 206px 116px 62px 154px 66px 34px;column-gap:14px;align-items:center;min-height:66px;padding:8px 10px 8px 0}
+.list .av{justify-self:center}
+.list .repo{font-size:16.5px}.list .meta{display:contents;font-size:14px}
+.list .desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;color:#513b46}
+.list .is-open .desc{display:block;color:var(--ink)}
+.list .note-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;padding:4px 14px 14px 70px}
+.list .theirs{padding-top:12px}
+.loose{padding:0 0 12px}
+.empty{padding:50px 0 110px}.empty h2{font:700 30px/1.1 Gabarito}.empty p{margin:8px 0 18px;font-size:17px}
+.clear-big{height:46px;padding:0 20px;border-radius:12px;background:var(--ink);color:#fff;font-weight:650}.clear-big:hover{background:#573a49}
+
+@media (max-width:1240px){.list .head{grid-template-columns:56px minmax(0,1fr) 112px 62px 154px 66px 34px}.list .topic{display:none}h1{display:none}}
+@media (max-width:900px){
+  .top{flex-wrap:wrap;height:auto;padding:12px 16px 8px;gap:6px}.find{flex-basis:100%}
+  .tools{flex:1 1 200px;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:-6px}.pick{padding:0 10px}
+  main{padding:0 16px 50px}
+  .tabrow{display:contents}.tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.tab{height:42px}
+  .list .head{grid-template-columns:46px minmax(0,1fr) 34px;column-gap:12px;padding:10px 6px 10px 0}
+  .list .item::before{clip-path:inset(0 calc(100% - 46px) 0 0)}
+  .list .av{width:30px;height:30px;align-self:start}.list .exp{grid-column:3;grid-row:1;align-self:start}
+  .list .meta{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:2px 13px;margin-top:-2px}.list .topic{display:block;flex-basis:100%}
+  .list .stat-star{order:-1}.list .topic{order:-2}
+  .list .desc{-webkit-line-clamp:2}
+  .list .note-in{grid-template-columns:1fr;padding:2px 8px 12px 8px}
+}
+@media (pointer:coarse){.tag{padding:5px 11px}}

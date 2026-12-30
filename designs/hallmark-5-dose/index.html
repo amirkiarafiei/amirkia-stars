@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amirkia Stars</title>
+<meta name="description" content="Search and filter the GitHub repositories Amirkia has starred.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="bar">
+  <div class="container bar__in">
+    <h1 class="mark">Amirkia Stars</h1>
+    <div class="search" role="search">
+      <span id="glass"></span>
+      <input data-search type="search" name="q" autocomplete="off" spellcheck="false" aria-label="Search repositories" placeholder="Search by what it does">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <div class="keys" role="group" aria-label="View">
+      <button class="key" type="button" data-view="list" aria-pressed="true">List</button>
+      <button class="key" type="button" data-view="cards" aria-pressed="false">Cards</button>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <div class="org" id="org" role="group" aria-label="Topics"></div>
+  <div class="controls">
+    <p class="count" id="count" role="status"></p>
+    <button class="key" type="button" popovertarget="m-lang" id="k-lang"><span></span></button>
+    <div class="keys keys--updated" id="k-updated" role="group" aria-label="Last updated"></div>
+    <label class="toggle"><input type="checkbox" role="switch" id="arch" name="archived">Hide archived</label>
+    <button class="key" type="button" popovertarget="m-sort" id="k-sort" aria-label="Sort"><span></span></button>
+  </div>
+  <div class="chips" id="chips" hidden></div>
+  <p class="loose" id="loose" hidden>No repository has all of these words. These come closest.</p>
+  <div id="results" data-layout="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <noscript><p class="fail">This page needs JavaScript to search the repositories.</p></noscript>
+</main>
+<div class="menu" id="m-lang" popover aria-label="Language"><div data-list></div></div>
+<div class="menu" id="m-sort" popover aria-label="Sort"><div data-list></div></div>
+<script src="../shared/data.js"></script>
+<script src="../shared/minisearch.js"></script>
+<script src="../shared/core.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

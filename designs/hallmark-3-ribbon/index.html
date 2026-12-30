@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050a12">
+<title>Amirkia Stars</title>
+<meta name="description" content="Search and filter the GitHub repositories Amirkia has starred.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="container masthead">
+  <h1 class="mark">Amirkia Stars</h1>
+  <p class="hint">Press <kbd>/</kbd> to search, <kbd>j</kbd> and <kbd>k</kbd> to move</p>
+</header>
+<main class="container">
+  <p class="loose" id="loose" hidden>No repository has all of these words. These come closest.</p>
+  <div id="results" data-layout="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <noscript><p class="fail">This page needs JavaScript to search the repositories.</p></noscript>
+</main>
+<div class="shade" aria-hidden="true"></div>
+<div class="dock" id="dock" role="search" aria-label="Search and filters">
+  <div class="dock__row">
+    <div class="bed">
+      <span id="glass"></span>
+      <div class="chips" id="chips"></div>
+      <input data-search type="search" name="q" autocomplete="off" spellcheck="false" aria-label="Search repositories" placeholder="Search by what it does">
+      <p class="count" id="count" role="status"></p>
+      <button class="quiet" id="clear" type="button" data-clear-all hidden>Clear</button>
+    </div>
+    <div class="view" role="group" aria-label="View">
+      <button type="button" data-view="list" aria-pressed="true"><span>List</span></button>
+      <button type="button" data-view="cards" aria-pressed="false"><span>Cards</span></button>
+    </div>
+  </div>
+  <div class="dock__row dock__row--parts">
+    <button class="part part--topic" type="button" popovertarget="m-topic" aria-label="Topic"><span class="v" id="v-topic"></span></button>
+    <button class="part part--lang" type="button" popovertarget="m-lang" aria-label="Language"><span class="v" id="v-lang"></span></button>
+    <label class="fader" id="fader"><span id="v-updated"></span><input type="range" id="updated" name="updated" min="0" max="3" step="1" value="0" aria-label="Last updated"></label>
+    <label class="lever"><input type="checkbox" role="switch" id="arch" name="archived">Hide archived</label>
+    <button class="part part--sort" type="button" popovertarget="m-sort" aria-label="Sort"><span class="v" id="v-sort"></span></button>
+  </div>
+</div>
+<div class="tray" id="m-topic" popover aria-label="Topic"><div data-list></div></div>
+<div class="tray tray--lang" id="m-lang" popover aria-label="Language"><div data-list></div></div>
+<div class="tray tray--sort" id="m-sort" popover aria-label="Sort"><div data-list></div></div>
+<script src="../shared/data.js"></script>
+<script src="../shared/minisearch.js"></script>
+<script src="../shared/core.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amirkia Stars</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23e2a100' d='M8 .3l2.4 4.8 5.3.8-3.8 3.7.9 5.3L8 12.4l-4.8 2.5.9-5.3L.3 5.9l5.3-.8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page"><div class="sheet">
+  <header class="bar">
+    <h1>Amirkia Stars</h1>
+    <label class="search"><span class="sr">Search repositories</span><span class="ico" data-ico="search" data-size="20"></span>
+      <input data-search type="search" placeholder="Search repositories" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+    <select data-select="updated" aria-label="Last updated"></select>
+    <button type="button" class="chk" data-archived aria-pressed="false"><span class="box" data-ico="check"></span>Hide archived</button>
+    <div class="views" role="group" aria-label="View">
+      <button type="button" data-view="list" aria-pressed="true"><span data-ico="list"></span>List</button>
+      <button type="button" data-view="cards" aria-pressed="false"><span data-ico="grid"></span>Cards</button>
+    </div>
+  </header>
+  <nav class="cells" data-topics aria-label="Topics"></nav>
+  <main>
+    <div class="heads">
+      <div class="h-name"><button type="button" data-sort="name">Name</button><span class="status" data-status role="status"></span></div>
+      <div class="h-desc"><button type="button" class="chip" data-clear-tag hidden></button><button type="button" class="quiet" data-clear hidden>Clear all</button><button type="button" class="h-def" data-sort="starred">Recently starred</button></div>
+      <div class="h-lang"><select data-select="lang" aria-label="Language"></select></div>
+      <button type="button" data-sort="stars">Stars</button><button type="button" data-sort="forks">Forks</button><button type="button" data-sort="updated">Updated</button><span class="h-end"></span>
+    </div>
+    <div id="list" aria-label="Repositories"></div>
+    <section id="empty" hidden><h2 data-empty-text></h2><button type="button" data-clear>Clear search and filters</button></section>
+  </main>
+</div></div>
+<script src="../shared/data.js"></script>
+<script src="../shared/minisearch.js"></script>
+<script src="../shared/core.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

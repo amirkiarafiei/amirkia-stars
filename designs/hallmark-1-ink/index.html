@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amirkia Stars</title>
+<meta name="description" content="Search and filter the GitHub repositories Amirkia has starred.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <div class="bar__top">
+      <h1 class="mark">Amirkia Stars</h1>
+      <div class="search" role="search">
+        <span id="glass"></span>
+        <input data-search type="search" name="q" autocomplete="off" spellcheck="false" aria-label="Search repositories" placeholder="Search by what it does">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-view="list" aria-pressed="true">List</button>
+        <button type="button" data-view="cards" aria-pressed="false">Cards</button>
+      </div>
+    </div>
+    <div class="state">
+      <p class="count" id="count" role="status"></p>
+      <div class="chips" id="chips"></div>
+      <div class="state__end">
+        <label class="check"><input type="checkbox" id="arch" name="archived">Hide archived</label>
+        <button class="sort" type="button" popovertarget="m-sort"><span>Sort</span> <b id="sortname"></b></button>
+      </div>
+    </div>
+    <div class="head" id="head" role="group" aria-label="Filter and sort by column">
+      <button type="button" class="only-list" data-sort="name">Repository</button>
+      <span class="only-list">Description</span>
+      <button type="button" class="h-topic" popovertarget="m-topic" data-key="topic">Topic</button>
+      <button type="button" popovertarget="m-lang" data-key="lang">Language</button>
+      <button type="button" class="end" data-sort="stars">Stars</button>
+      <button type="button" class="end" data-sort="forks">Forks</button>
+      <button type="button" popovertarget="m-updated" data-key="updated">Updated</button>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <p class="loose" id="loose" hidden>No repository has all of these words. These come closest.</p>
+  <div id="results" data-layout="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <noscript><p class="fail">This page needs JavaScript to search the repositories.</p></noscript>
+</main>
+<div class="menu" id="m-topic" popover aria-label="Topic"><div data-list></div></div>
+<div class="menu" id="m-lang" popover aria-label="Language"><div data-list></div></div>
+<div class="menu" id="m-updated" popover aria-label="Last updated"><div data-list></div></div>
+<div class="menu" id="m-sort" popover aria-label="Sort"><div data-list></div></div>
+<script src="../shared/data.js"></script>
+<script src="../shared/minisearch.js"></script>
+<script src="../shared/core.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

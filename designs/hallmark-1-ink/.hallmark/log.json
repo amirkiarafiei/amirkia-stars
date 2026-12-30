@@ -1,0 +1,90 @@
+[
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "dose",
+  "axes": "light/grotesk-sans/chromatic-green",
+  "nav": "sticky top row over a topic organiser",
+  "signature": "organiser compartment whose lid lifts",
+  "waived": [
+   "49b",
+   "39b"
+  ],
+  "imagery": "owner avatars",
+  "entry": "none",
+  "dir": "hallmark-5-dose",
+  "prompt": "Amirkia Stars, search and filter 1,052 starred repositories",
+  "date": "2026-12-30",
+  "mode": "build"
+ },
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "werkstatt",
+  "axes": "mid/geometric-sans/cool",
+  "nav": "full-height topic rail and ruled bar",
+  "signature": "opened card takes whole cells of the grid",
+  "waived": [
+   "49b",
+   "39b"
+  ],
+  "imagery": "owner avatars, black and white",
+  "entry": "none",
+  "dir": "hallmark-4-werkstatt",
+  "prompt": "Amirkia Stars, search and filter 1,052 starred repositories",
+  "date": "2026-12-30",
+  "mode": "build"
+ },
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "ribbon",
+  "axes": "dark/grotesk-sans/warm",
+  "nav": "command bar docked bottom centre",
+  "signature": "machined bar with a fader and rising trays",
+  "waived": [
+   "49b"
+  ],
+  "imagery": "owner avatars",
+  "entry": "none",
+  "dir": "hallmark-3-ribbon",
+  "prompt": "Amirkia Stars, search and filter 1,052 starred repositories",
+  "date": "2026-12-30",
+  "mode": "build"
+ },
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "ultraviolet",
+  "axes": "light/geometric-sans/cool",
+  "nav": "sticky control pane",
+  "signature": "one violet sliding through the topic cloud",
+  "waived": [
+   "49b"
+  ],
+  "imagery": "owner avatars",
+  "entry": "none",
+  "dir": "hallmark-2-ultraviolet",
+  "prompt": "Amirkia Stars, search and filter 1,052 starred repositories",
+  "date": "2026-12-30",
+  "mode": "build"
+ },
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "ink",
+  "axes": "light/grotesk-sans/chromatic-teal",
+  "nav": "sticky top bar",
+  "signature": "table head that filters and sorts",
+  "waived": [
+   "22",
+   "49b"
+  ],
+  "imagery": "owner avatars",
+  "entry": "none",
+  "dir": "hallmark-1-ink",
+  "prompt": "Amirkia Stars, search and filter 1,052 starred repositories",
+  "date": "2026-12-30",
+  "mode": "build"
+ }
+]
