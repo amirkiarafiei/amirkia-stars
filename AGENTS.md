@@ -29,6 +29,7 @@ This repository is a public web page that searches, filters and browses the GitH
 | `agent/topics.json` | The topic list, in checklist order: the first topic that fits wins |
 | `scripts/stars.mjs` | The only tool. It needs Node 20 or later and no packages |
 | `PRODUCT.md` | Product decisions, for design work |
+| `.agents/skills/update-stars/` | The skill `/update-stars`: a full update by hand. `.claude/skills/update-stars` is a link to it, so edit only this one |
 | `.claude/settings.json` | Sets Haiku to `xhigh` effort and allows `git push origin main`. The cloud task reads it |
 | `.github/workflows/sync-stars.yml` | Refreshes the star list three times a day |
 
@@ -65,6 +66,10 @@ It has two parts, because a Claude cloud session cannot read the star list: its 
 5. Repeat steps 3 and 4 until no repository is left, or until you have written 20 notes in this run.
 6. Run `status`. It must report no problem.
 7. Commit only `docs/data/notes.json` with the message `Add notes`. Then push with exactly `git push origin main`, as a command of its own: only this form is allowed without a question.
+
+## Update by hand
+
+The owner types `/update-stars` in Claude Code or Antigravity, in this folder. The skill does part A and part B on this computer, then pushes. The scheduled runs do not use it.
 
 ## Writing style
 

@@ -122,7 +122,7 @@ async function write(count, size, parallel) {
       row = 0; let good = 0;
       for (const s of group) {
         const { id, ...note } = list.find(x => x.id === s.id) || {}, bad = id ? problems(id, note, known) : ['no note came back'];
-        if (bad.length) console.error(`${s.full_name}: ${bad.join('; ')}`); else { put(id, note); good++; }
+        if (bad.length) console.error(`${s.full_name}: ${bad.join('; ')}`); else { put(id, note); good++; console.log(`  ${s.full_name}: ${note.topic}${note.suggested_topic ? ` (suggests: ${note.suggested_topic})` : ''}`); }
       }
       ok += good; saveNotes(); console.log(`Group ${n} of ${groups.length}: ${good} of ${group.length} notes, ${searches} searches, ${seconds} s`);
     }
