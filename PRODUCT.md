@@ -19,7 +19,7 @@ Search, filter and browse the owner's public GitHub stars. Success means finding
 Every repository carries two layers: the facts from GitHub, and a second layer written by an AI agent (plain description, tags, many search keywords) that makes a vague search find the right repository.
 
 ## Operating Context
-Opened from a link on the repository page, on a laptop, many short visits. A scheduled agent updates the data once a day.
+Opened from a link on the repository page, on a laptop, many short visits. A scheduled agent updates the data three times a day.
 
 ## Capabilities and Constraints
 - List view and card view of the same results.

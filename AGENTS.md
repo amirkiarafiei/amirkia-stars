@@ -29,7 +29,7 @@ This repository is a public web page that searches, filters and browses the GitH
 | `scripts/stars.mjs` | The only tool. It needs Node 20 or later and no packages |
 | `PRODUCT.md` | Product decisions, for design work |
 | `.claude/settings.json` | Sets Haiku to `xhigh` effort and allows `git push origin main`. The cloud task reads it |
-| `.github/workflows/sync-stars.yml` | Refreshes the star list every day |
+| `.github/workflows/sync-stars.yml` | Refreshes the star list three times a day |
 
 There is no build step and there are no dependencies. Keep it that way unless the owner asks.
 
@@ -38,31 +38,32 @@ There is no build step and there are no dependencies. Keep it that way unless th
 ```bash
 node scripts/stars.mjs sync          # read the public stars, refresh counts, remove lost stars and their notes
 node scripts/stars.mjs status        # counts, a check of every note, suggested topics
-node scripts/stars.mjs prompt        # the full writing rules with the topic list
+node scripts/stars.mjs brief         # start of a notes run: is there work, the numbers, common tags, the writing rules
+node scripts/stars.mjs prompt        # only the writing rules with the topic list
 node scripts/stars.mjs next 5        # facts and README of 5 repositories without a note, newest star first
 node scripts/stars.mjs save file.json   # check notes and store the good ones
-node scripts/stars.mjs write 20 4    # on the owner's computer: 20 notes with Claude Code (Haiku, xhigh), 4 at a time
+node scripts/stars.mjs write 100 10 5   # on the owner's computer: 100 notes with Claude Code (Haiku, xhigh), 10 repositories for each agent, 5 agents at a time
 python3 -m http.server -d docs 8000  # see the page at http://localhost:8000 (it does not work from file://)
 ```
 
-## Daily update
+## Regular update
 
-The work has two parts, because a Claude cloud session cannot read the star list: its GitHub access is limited to this repository.
+It has two parts, because a Claude cloud session cannot read the star list: its GitHub access is limited to this repository. Times are in Istanbul.
 
-**Part A, the star list.** The GitHub Actions workflow `.github/workflows/sync-stars.yml` does this every day at 05:37 Istanbul time. It runs `sync`, then commits and pushes `docs/data`. It uses no AI and no API key, and it reads the stars without a login. To run it now: `gh workflow run sync-stars.yml`. On a computer you can also run `sync` by hand. If it fails, stop and report the error. Never work around it with a login.
+**Part A, the star list: 03:17, 12:17 and 18:17.** The GitHub Actions workflow `.github/workflows/sync-stars.yml` runs `sync`, then commits and pushes `docs/data`. It uses no AI and no API key, and it reads the stars without a login. To run it now: `gh workflow run sync-stars.yml`. On a computer you can also run `sync` by hand.
 
-**Part B, the notes.** A Claude cloud scheduled task does this every day at 06:17 Istanbul time with Haiku at `xhigh` effort. Do not run `sync` in this part.
+**Part B, the notes: 04:00, 13:00 and 19:00.** A Claude cloud scheduled task does this with Haiku at `xhigh` effort. Each run starts with an empty context, so `brief` gives it everything that it needs. Do not run `sync` in this part.
 
-1. Run `git checkout main` and `git pull`.
-2. Run `prompt` and read all of it.
-3. Run `next 5`. For each repository, do one or two web searches for the common words of its field, then write its note by the rules from step 2. If `readme_start` is null for every repository, the README download is blocked: stop and report it.
+1. Run `git checkout main`, then `git pull`, then `node scripts/stars.mjs brief`.
+2. If the answer starts with `NOTHING TO DO`, stop. Do not read more files, do not commit, do not push.
+3. Run `next 5`. Search the web at least once for each repository, for the common words of its field. Then write its note by the rules that `brief` printed. If `readme_start` is null for every repository, the README download is blocked: stop and report it.
 4. Put the notes in a JSON file outside the repository, in this form, and run `save` on it. Correct the refused notes and save them again.
    ```json
    [{ "id": 123, "topic": "…", "suggested_topic": null, "summary": "…", "tags": ["…"], "keywords": ["…"], "similar_tools": ["…"], "confidence": "high" }]
    ```
 5. Repeat steps 3 and 4 until no repository is left, or until you have written 20 notes in this run.
 6. Run `status`. It must report no problem.
-7. Commit only `docs/data/notes.json` to `main` with the message `Add notes`. Then push with exactly `git push origin main`, as a command of its own: only this form is allowed without a question.
+7. Commit only `docs/data/notes.json` with the message `Add notes`. Then push with exactly `git push origin main`, as a command of its own: only this form is allowed without a question.
 
 ## Writing style
 

@@ -63,7 +63,13 @@ async function facts(s) {
 const prompt = () => readFileSync(at('agent/system-prompt.md'), 'utf8').replace('{{TOPICS}}', () => topics.map((t, i) => `${i + 1}. ${t.name}\n   In: ${t.in}\n   Out: ${t.out}`).join('\n'));
 const S = { type: 'string' }, L = { type: 'array', items: S };
 const FIELDS = { topic: { type: 'string', enum: topics.map(t => t.name) }, suggested_topic: { type: ['string', 'null'] }, summary: S, tags: L, keywords: L, similar_tools: L, confidence: { type: 'string', enum: ['high', 'medium', 'low'] } };
-const SCHEMA = { type: 'object', properties: FIELDS, required: Object.keys(FIELDS), additionalProperties: false };
+const obj = p => ({ type: 'object', properties: p, required: Object.keys(p), additionalProperties: false });
+const SCHEMA = obj({ notes: { type: 'array', items: obj({ id: { type: 'integer' }, ...FIELDS }) } });
+const GROUP = `
+
+# Several repositories
+
+You receive a list of repositories. Do all the steps for each one separately, and return one entry for each, with its \`id\`. Never move a fact from one repository to another. Search the web at least once for each repository, before you write its entry. The last entry needs the same care as the first. Give each entry 20 to 25 good keywords, or fewer when the project is very small.`;
 const BUZZ = /\b(seamless(ly)?|powerful|robust|leverag(e|es|ing)|cutting-edge|next-generation|supercharg(e|es|ed)|unlocks?|empowers?|effortless(ly)?|revolutionary)\b/i;
 
 /** Returns the reasons why a note is not acceptable. An empty list means that it is good. */
@@ -89,24 +95,58 @@ function save(file) {
 }
 
 /** One headless Claude Code call with the subscription login. API keys are removed, so it can never bill the API. */
-const ask = input => new Promise(done => {
+const ask = group => new Promise(done => {
   const env = { ...process.env }; delete env.ANTHROPIC_API_KEY; delete env.ANTHROPIC_AUTH_TOKEN;
-  const p = spawn('claude', ['-p', '--model', 'claude-haiku-5-5', '--effort', 'xhigh', '--tools', 'WebSearch', '--allowedTools', 'WebSearch', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence', '--system-prompt', prompt(), '--output-format', 'json', '--json-schema', JSON.stringify(SCHEMA)], { cwd: tmpdir(), env });
-  let o = '', e = ''; const t = setTimeout(() => p.kill(), 300000);
+  const p = spawn('claude', ['-p', '--model', 'claude-haiku-5-5', '--effort', 'xhigh', '--tools', 'WebSearch', '--allowedTools', 'WebSearch', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence', '--system-prompt', prompt() + GROUP, '--output-format', 'json', '--json-schema', JSON.stringify(SCHEMA)], { cwd: tmpdir(), env });
+  let o = '', e = ''; const t = setTimeout(() => p.kill(), 180000 + 90000 * group.length);
   p.stdout.on('data', d => o += d); p.stderr.on('data', d => e += d); p.on('error', x => { e = x.message; });
-  p.on('close', () => { clearTimeout(t); try { const j = JSON.parse(o); done(j.structured_output ? { note: j.structured_output } : { error: String(j.result || 'no answer').slice(0, 200) }); } catch { done({ error: (e || o || 'no answer').slice(0, 200) }); } });
-  p.stdin.end(JSON.stringify(input));
+  p.on('close', () => {
+    clearTimeout(t);
+    try {
+      const j = JSON.parse(o), searches = Object.values(j.modelUsage || {}).reduce((n, m) => n + (m.webSearchRequests || 0), 0);
+      done(j.structured_output ? { list: j.structured_output.notes, searches, seconds: Math.round(j.duration_ms / 1000) } : { error: String(j.result || 'no answer').slice(0, 200) });
+    } catch { done({ error: (e || o || 'no answer').slice(0, 200) }); }
+  });
+  p.stdin.end(JSON.stringify(group));
 });
-async function write(count, parallel) {
-  const todo = pending().slice(0, count), known = new Set(load().items.map(s => s.id)); let ok = 0, row = 0, i = 0;
+
+/** Oldest stars first, so that it does not do the same work as the cloud task, which takes the newest first. */
+async function write(count, size, parallel) {
+  const todo = pending().reverse().slice(0, count), known = new Set(load().items.map(s => s.id)), groups = [];
+  for (let i = 0; i < todo.length; i += size) groups.push(todo.slice(i, i + size));
+  let ok = 0, row = 0, next = 0;
   await Promise.all(Array.from({ length: parallel }, async () => {
-    while (i < todo.length && row < 4) { // four failures in a row: probably a usage limit, so stop
-      const s = todo[i++], { note, error } = await ask(await facts(s)), bad = error ? [error] : problems(s.id, note, known);
-      if (bad.length) { row++; console.error(`${s.full_name}: ${bad.join('; ')}`); continue; }
-      row = 0; ok++; put(s.id, note); saveNotes(); console.log(`${s.full_name}: ${note.topic} (${note.confidence})`);
+    while (next < groups.length && row < 3) { // three failed groups in a row: probably a usage limit, so stop
+      const n = ++next, group = groups[n - 1], { list = [], error, searches, seconds } = await ask(await Promise.all(group.map(facts)));
+      if (error || searches < group.length * 0.8) { row++; console.error(`Group ${n}: refused, ${error || `only ${searches} web searches for ${group.length} repositories`}`); continue; }
+      row = 0; let good = 0;
+      for (const s of group) {
+        const { id, ...note } = list.find(x => x.id === s.id) || {}, bad = id ? problems(id, note, known) : ['no note came back'];
+        if (bad.length) console.error(`${s.full_name}: ${bad.join('; ')}`); else { put(id, note); good++; }
+      }
+      ok += good; saveNotes(); console.log(`Group ${n} of ${groups.length}: ${good} of ${group.length} notes, ${searches} searches, ${seconds} s`);
     }
   }));
-  console.log(`Wrote ${ok} notes. Still without a note: ${pending().length}.`); if (ok < todo.length) process.exitCode = 1;
+  console.log(`Wrote ${ok} of ${todo.length} notes. Still without a note: ${pending().length}.`);
+  if (!ok) process.exitCode = 1;
+}
+
+/** Everything that the notes task needs to know at the start of a run, in one short text. */
+function brief() {
+  const { items, synced_at } = load(), todo = pending().length, count = l => Object.entries(l.reduce((a, x) => (a[x] = (a[x] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]);
+  if (!todo) return console.log(`NOTHING TO DO. All ${items.length} stars have a note. Last star list: ${synced_at}. Stop here: no commit, no push.`);
+  const done = Object.values(notes).filter(n => n.summary);
+  console.log(`WORK TO DO. ${todo} of ${items.length} stars have no note. Write at most 20 in this run, newest star first. Last star list: ${synced_at}.
+
+Stars in each topic: ${count(items.map(s => notes[s.id]?.topic || 'Others')).map(([k, n]) => `${k} ${n}`).join('; ')}.
+
+Tags in use (prefer one of these when it fits): ${count(done.flatMap(n => n.tags)).slice(0, 80).map(([k]) => k).join(', ')}.
+
+Topics already suggested to the owner: ${[...new Set(done.map(n => n.suggested_topic).filter(Boolean))].join(', ') || 'none'}.
+
+THE WRITING RULES
+
+${prompt()}`);
 }
 
 function status() {
@@ -116,19 +156,20 @@ function status() {
   const ideas = Object.entries(notes).filter(([, n]) => n.suggested_topic); if (ideas.length) console.log('Topics suggested by the agent, for the owner to decide:\n' + ideas.map(([id, n]) => `  ${n.suggested_topic} (${items.find(s => s.id === +id)?.full_name})`).join('\n'));
 }
 
-const [cmd, a, b] = process.argv.slice(2), int = (v, d) => Math.max(1, parseInt(v, 10) || d);
+const [cmd, a, b, c] = process.argv.slice(2), int = (v, d) => Math.max(1, parseInt(v, 10) || d);
 try {
   if (cmd === 'sync') await sync(a === '--force');
   else if (cmd === 'status') status();
-  else if (cmd === 'prompt') console.log(prompt());
+  else if (cmd === 'brief') brief();
   else if (cmd === 'next') console.log(JSON.stringify(await Promise.all(pending().slice(0, int(a, 5)).map(facts)), null, 1));
   else if (cmd === 'save' && a) save(a);
-  else if (cmd === 'write') await write(int(a, 10), int(b, 4));
+  else if (cmd === 'write') await write(int(a, 10), int(b, 10), int(c, 5));
   else console.log(`Usage: node scripts/stars.mjs <command>
   sync              Read the public stars from GitHub without a login, and refresh docs/data
   status            Show the counts, check every note, list the suggested topics
-  prompt            Print the full writing rules, with the topic list
+  brief             Start of a notes run: is there work, the numbers, common tags, the writing rules
   next [n]          Print the facts and README of the next n repositories without a note (default 5)
   save <file>       Check notes from a JSON file ([{ id, topic, summary, ... }]) and store the good ones
-  write [n] [p]     Write n notes with local Claude Code (Haiku, xhigh), p at a time (default 10 and 4)`);
+  write [n] [g] [p] Write n notes with local Claude Code (Haiku, xhigh), g repositories for each agent,
+                    p agents at a time, oldest star first (default 10, 10 and 5)`);
 } catch (e) { console.error(e.message); process.exitCode = 1; }
