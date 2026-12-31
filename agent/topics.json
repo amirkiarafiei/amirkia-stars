@@ -17,7 +17,37 @@
   {
     "name": "Skills, plugins and prompts",
     "in": "Things you add to an existing coding agent: skills, plugins, hooks, rules, prompts, status lines.",
-    "out": "Agents that run on their own."
+    "out": "Agents that run on their own. Shared formats and specifications, such as AGENTS.md."
+  },
+  {
+    "name": "Finance and trading",
+    "in": "The main subject is money: trading, investing, market data, accounting, personal finance. This includes finance agents.",
+    "out": "General agents and data tools that only have a finance example. Payment and commerce protocols."
+  },
+  {
+    "name": "Research and paper tools",
+    "in": "Tools for academic work and deep research: find, read, write, format, review or present papers, conference tools, agents that do research or run experiments.",
+    "out": "Lists of papers and surveys that you read. Code that only belongs to one paper: classify it by what the code does."
+  },
+  {
+    "name": "Office documents",
+    "in": "Tools that read, create, edit or convert documents: PDF, Word, Excel, PowerPoint, slides, LaTeX and Markdown documents, resumes, and OCR that turns pages into text.",
+    "out": "Tools made only for academic papers. Note-taking apps, editor extensions and diagram tools. Chat or search over documents."
+  },
+  {
+    "name": "Image, video and audio AI",
+    "in": "AI models and tools that generate, edit or understand images, video, speech, music or other sound.",
+    "out": "OCR for documents. General model libraries and language models where images or audio are only one feature. Video tools without AI. Voice bots. Classic computer vision, such as classification and object detection."
+  },
+  {
+    "name": "Protocols, standards, data formats",
+    "in": "The repo defines or implements a shared protocol, standard, specification or data format, such as an agent-to-agent protocol or a compact JSON format.",
+    "out": "The Model Context Protocol. Frameworks and apps that only support a protocol. Tools for spec-driven development."
+  },
+  {
+    "name": "LLM evaluation and monitoring",
+    "in": "Tools and benchmarks that test, compare, trace, observe or measure language models, prompts and agents, including benchmarks for coding agents and token usage trackers.",
+    "out": "Attack, jailbreak and safety benchmarks. Training frameworks, gateways and agent platforms where evaluation is only one feature."
   },
   {
     "name": "Coding agents and assistants",
@@ -31,17 +61,17 @@
   },
   {
     "name": "RAG, memory and search",
-    "in": "Retrieval, vector search, agent memory, knowledge graphs, document parsing and web scraping for AI.",
-    "out": "General databases."
+    "in": "Retrieval, vector search, agent memory, knowledge graphs, web scraping for AI, chat with documents.",
+    "out": "General databases. Tools that only parse or convert documents."
   },
   {
     "name": "Models, training and inference",
-    "in": "Model weights, training, fine-tuning, quantization, inference engines, model gateways, model evaluation.",
-    "out": "Apps that only call a model API."
+    "in": "Model weights, training, fine-tuning, quantization, inference engines, model gateways, libraries that call language models.",
+    "out": "Apps that only call a model API. Tools whose main purpose is to evaluate models."
   },
   {
     "name": "ML, NLP and data",
-    "in": "Machine learning, NLP, computer vision, data analysis and scientific tools that are not about large language models.",
+    "in": "Machine learning, NLP, classic computer vision, data analysis and scientific tools that are not about large language models.",
     "out": "Large language model tools."
   },
   {

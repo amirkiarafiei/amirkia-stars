@@ -161,6 +161,7 @@ try {
   if (cmd === 'sync') await sync(a === '--force');
   else if (cmd === 'status') status();
   else if (cmd === 'brief') brief();
+  else if (cmd === 'prompt') console.log(prompt());
   else if (cmd === 'next') console.log(JSON.stringify(await Promise.all(pending().slice(0, int(a, 5)).map(facts)), null, 1));
   else if (cmd === 'save' && a) save(a);
   else if (cmd === 'write') await write(int(a, 10), int(b, 10), int(c, 5));
@@ -168,6 +169,7 @@ try {
   sync              Read the public stars from GitHub without a login, and refresh docs/data
   status            Show the counts, check every note, list the suggested topics
   brief             Start of a notes run: is there work, the numbers, common tags, the writing rules
+  prompt            Print only the writing rules with the topic list
   next [n]          Print the facts and README of the next n repositories without a note (default 5)
   save <file>       Check notes from a JSON file ([{ id, topic, summary, ... }]) and store the good ones
   write [n] [g] [p] Write n notes with local Claude Code (Haiku, xhigh), g repositories for each agent,

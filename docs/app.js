@@ -1,6 +1,7 @@
 /* Gate board, table version: the column headings are the sort controls. Results are ranked. Change the order and every row on screen travels to its new position; what moved is marked once. */
 import { Stars } from './core.js';
 import { Kit } from './kit.js';
+import { topicIcon } from './topic-icons.js';
 document.querySelectorAll('[data-ico]').forEach(e => e.innerHTML = Stars.icon(e.dataset.ico, +e.dataset.size || 16));
 const { $, $$, attrs, note, expander, name, desc, why, stars, forks, lang, updated, num } = Kit, { esc, icon } = Stars;
 let rank = new Map(Stars.result.items.map((s, i) => [s.id, i])), moved = null;
@@ -35,7 +36,7 @@ addEventListener('keydown', e => { // T, L and U open the three menus
 
 const opt = (attr, v, label, count, on, dot = '') => `<button type="button" class="opt" data-${attr}="${esc(v)}" aria-pressed="${on}">${dot}<span>${esc(label)}</span>${count == null ? '' : `<b data-count>${count}</b>`}</button>`;
 Kit.mount({
-  topics: ts => opt('topic', '', 'All topics', '', true) + ts.map(t => opt('topic', t.name, t.name, '', false)).join(''),
+  topics: ts => opt('topic', '', 'All topics', '', true, topicIcon('')) + ts.map(t => opt('topic', t.name, t.name, '', false, topicIcon(t.name))).join(''),
   item: (s, i) => `<article ${attrs(s)}><div class="face">
       <span class="rank">${num(i + 1)}</span><span class="slot">${move(s, i)}</span><img src="${esc(s.avatar)}&s=64" width="32" height="32" loading="lazy" alt="">
       <div class="txt">${name(s)}${desc(s)}${why(s)}</div>
@@ -44,8 +45,8 @@ Kit.mount({
   lock: li => Kit.growDown(li),
   update(r, st) {
     document.documentElement.dataset.sort = r.sort;
-    const btn = (k, text, on) => { const b = $(`[data-menu=${k}]`); b.innerHTML = `<span>${esc(text)}</span>${on ? '' : `<kbd>${{ topic: 'T', lang: 'L', updated: 'U' }[k]}</kbd>`}${icon('chevron', 14)}`; b.classList.toggle('on', on); };
-    btn('topic', st.topic || 'All topics', !!st.topic); btn('lang', st.lang || 'All languages', !!st.lang);
+    const btn = (k, text, on, ico = '') => { const b = $(`[data-menu=${k}]`); b.innerHTML = `${ico}<span>${esc(text)}</span>${on ? '' : `<kbd>${{ topic: 'T', lang: 'L', updated: 'U' }[k]}</kbd>`}${icon('chevron', 14)}`; b.classList.toggle('on', on); };
+    btn('topic', st.topic || 'All topics', !!st.topic, topicIcon(st.topic || '')); btn('lang', st.lang || 'All languages', !!st.lang);
     btn('updated', st.updated ? 'Updated: ' + Stars.UPDATED.find(u => u[0] === st.updated)?.[1].toLowerCase() : 'Updated any time', !!st.updated);
     $('#m-lang').innerHTML = (st.lang ? opt('lang', st.lang, 'All languages', null, false) : '') + r.languages.map(l => opt('lang', l.name, l.name, num(l.count), l.name === st.lang, `<i class="dot" style="background:${l.color}"></i>`)).join('');
     $('#m-updated').innerHTML = Stars.UPDATED.map(([v, t]) => opt('updated', v, t, null, v === st.updated)).join('');

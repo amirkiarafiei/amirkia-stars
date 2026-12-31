@@ -21,6 +21,7 @@ This repository is a public web page that searches, filters and browses the GitH
 | `docs/core.js` | Loads the data; state, search, filters, sorting, URL. No visual code |
 | `docs/kit.js` | Behaviour: filters, expand, keyboard, row movement |
 | `docs/app.js` | This design: table rows, cards, column headings, menus |
+| `docs/topic-icons.js` | One symbol for each topic. A new topic in `agent/topics.json` needs one here too |
 | `docs/minisearch.js` | MiniSearch 7, a copy of the library. Do not edit |
 | `docs/data/stars.json` | Facts from GitHub. Written only by `sync`. Do not edit by hand |
 | `docs/data/notes.json` | The agent's notes, by repository id: topic, summary, tags, hidden keywords |
