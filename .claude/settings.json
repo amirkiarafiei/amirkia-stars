@@ -1,4 +1,9 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(git push origin main)"
+    ]
+  },
   "modelSettings": {
     "claude-haiku-5-5": {
       "effortLevel": "xhigh"

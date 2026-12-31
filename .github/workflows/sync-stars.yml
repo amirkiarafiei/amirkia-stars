@@ -1,0 +1,32 @@
+# Refreshes the star list once a day. No AI, no API key, and no login for reading the stars.
+name: Sync stars
+on:
+  schedule:
+    - cron: '37 2 * * *' # 05:37 in Istanbul, before the daily notes task
+  workflow_dispatch:
+permissions:
+  contents: write # push the new data
+  pages: write # start a Pages build, because a push from a workflow does not start one
+concurrency: sync-stars
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: node scripts/stars.mjs sync
+      - run: node scripts/stars.mjs status
+      - name: Commit, push and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add docs/data
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update stars'
+          git pull --rebase origin main
+          git push origin main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

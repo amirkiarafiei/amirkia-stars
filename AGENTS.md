@@ -28,7 +28,8 @@ This repository is a public web page that searches, filters and browses the GitH
 | `agent/topics.json` | The topic list, in checklist order: the first topic that fits wins |
 | `scripts/stars.mjs` | The only tool. It needs Node 20 or later and no packages |
 | `PRODUCT.md` | Product decisions, for design work |
-| `.claude/settings.json` | Sets Haiku to `xhigh` effort. The cloud task reads it |
+| `.claude/settings.json` | Sets Haiku to `xhigh` effort and allows `git push origin main`. The cloud task reads it |
+| `.github/workflows/sync-stars.yml` | Refreshes the star list every day |
 
 There is no build step and there are no dependencies. Keep it that way unless the owner asks.
 
@@ -48,9 +49,9 @@ python3 -m http.server -d docs 8000  # see the page at http://localhost:8000 (it
 
 The work has two parts, because a Claude cloud session cannot read the star list: its GitHub access is limited to this repository.
 
-**Part A, the star list.** Run `sync`, then commit and push `docs/data`. It needs no AI and no login. Run it anywhere except in a Claude cloud session. If it fails, stop and report the error. Never work around it with a login.
+**Part A, the star list.** The GitHub Actions workflow `.github/workflows/sync-stars.yml` does this every day at 05:37 Istanbul time. It runs `sync`, then commits and pushes `docs/data`. It uses no AI and no API key, and it reads the stars without a login. To run it now: `gh workflow run sync-stars.yml`. On a computer you can also run `sync` by hand. If it fails, stop and report the error. Never work around it with a login.
 
-**Part B, the notes.** A Claude cloud scheduled task does this once a day with Haiku at `xhigh` effort. Do not run `sync` in this part.
+**Part B, the notes.** A Claude cloud scheduled task does this every day at 06:17 Istanbul time with Haiku at `xhigh` effort. Do not run `sync` in this part.
 
 1. Run `git checkout main` and `git pull`.
 2. Run `prompt` and read all of it.
@@ -61,7 +62,7 @@ The work has two parts, because a Claude cloud session cannot read the star list
    ```
 5. Repeat steps 3 and 4 until no repository is left, or until you have written 20 notes in this run.
 6. Run `status`. It must report no problem.
-7. Commit only `docs/data/notes.json` to `main` with the message `Add notes`, and push.
+7. Commit only `docs/data/notes.json` to `main` with the message `Add notes`. Then push with exactly `git push origin main`, as a command of its own: only this form is allowed without a question.
 
 ## Writing style
 
