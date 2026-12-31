@@ -6,7 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write # push the new data
-  pages: write # start a Pages build, because a push from a workflow does not start one
 concurrency: sync-stars
 jobs:
   sync:
@@ -18,9 +17,7 @@ jobs:
           ref: main
       - run: node scripts/stars.mjs sync
       - run: node scripts/stars.mjs status
-      - name: Commit, push and publish
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit and push
         run: |
           git add docs/data
           git diff --cached --quiet && exit 0
@@ -29,4 +26,3 @@ jobs:
           git commit -m 'Update stars'
           git pull --rebase origin main
           git push origin main
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
